@@ -9,8 +9,8 @@ holohub_configure_deb(
     NAME        "holoscan-aja"
     DESCRIPTION "${PROJECT_DESCRIPTION}"
     VERSION     "${PROJECT_VERSION}"
-    VENDOR      "NVIDIA"
-    CONTACT     "Holoscan Team"
+    VENDOR      "AJA"
+    CONTACT     "AJA team"
     # "holoscan" is the Debian alias of holoscan-cuda-13 on SDK 5.0 platforms.
     DEPENDS     "holoscan (>= 5.0.0)"
     EXPORT_NAME "holoscan_aja_targets")
