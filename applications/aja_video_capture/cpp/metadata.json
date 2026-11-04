@@ -1,0 +1,35 @@
+{
+    "$schema": "urn:holoscan:application:v1",
+    "application": {
+        "name": "aja_video_capture",
+        "authors": [
+            {
+                "name": "Holoscan Team",
+                "affiliation": "NVIDIA"
+            }
+        ],
+        "language": ["C++"],
+        "version": "1.0",
+        "changelog": {
+            "1.0": "Add native HSDK 5 AJA capture-to-Holoviz application"
+        },
+        "holoscan_sdk": {
+            "minimum_required_version": "5.0.0",
+            "tested_versions": ["5.0.0"]
+        },
+        "platforms": ["x86_64", "aarch64"],
+        "tags": ["aja", "capture", "visualization"],
+        "ranking": 3,
+        "requirements": {},
+        "default_mode": "default",
+        "modes": {
+            "default": {
+                "description": "Capture AJA video and display it with Holoviz",
+                "run": {
+                    "command": "<holohub_app_bin>/aja_video_capture",
+                    "workdir": "holohub_app_bin"
+                }
+            }
+        }
+    }
+}

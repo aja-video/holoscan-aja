@@ -1,0 +1,41 @@
+{
+  "$schema": "urn:holoscan:module:v2",
+  "module": {
+    "name": "holoscan-aja",
+    "version": "1.0",
+    "support_level": "community",
+    "description": "AJA capture card support for Holoscan",
+    "authors": [
+      {
+        "name": "Holoscan Team",
+        "affiliation": "NVIDIA"
+      }
+    ],
+    "license": "Apache-2.0",
+    "language": ["C++", "Python"],
+    "namespace": {
+      "cpp": "holoscan::aja",
+      "python": "holoscan_aja"
+    },
+    "holoscan_sdk": {
+      "minimum_required_version": "5.0.0",
+      "tested_versions": ["5.0.0"]
+    },
+    "platforms": ["x86_64", "aarch64"],
+    "tags": ["Video", "Capture", "AJA"],
+    "source_repository": "https://github.com/aja-video/holoscan-aja",
+    "operator_names": ["AjaSource"],
+    "dependencies": [],
+    "dockerfile": "Dockerfile",
+    "binary_packages": {
+      "debian": "holoscan-aja",
+      "install_commands": ["sudo apt install ./holoscan-aja_1.0_$(dpkg --print-architecture).deb"]
+    },
+    "documentation": {
+      "readme": "README.md"
+    },
+    "testing": {
+      "cpp": "ctest"
+    }
+  }
+}
