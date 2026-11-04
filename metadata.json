@@ -9,6 +9,10 @@
       {
         "name": "Holoscan Team",
         "affiliation": "NVIDIA"
+      },
+      {
+        "name": "AJA team",
+        "affiliation": "AJA"
       }
     ],
     "license": "Apache-2.0",
