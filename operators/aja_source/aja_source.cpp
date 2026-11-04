@@ -74,11 +74,10 @@ void AJASourceOp::setup(holoscan::OperatorSpec& spec) {
   // before registration or DMA.
   spec.input(overlay_buffer_input, "overlay_buffer_input")
       .optional()
-      .expects_tensor(
-          holoscan::TensorInputSpec{
-              .representation = {.memory_kind = {}, .dtype = kRgba8Dtype, .rank = 3U, .strides = {}},
-              .bounds = holoscan::tensor_bounds(kMaximumImageBytes),
-              .memory_conversion = {}})
+      .expects_tensor(holoscan::TensorInputSpec{
+          .representation = {.memory_kind = {}, .dtype = kRgba8Dtype, .rank = 3U, .strides = {}},
+          .bounds = holoscan::tensor_bounds(kMaximumImageBytes),
+          .memory_conversion = {}})
       .payload_options(image_payload_options());
   auto overlay_spec = image_output_spec();
   // This output intentionally remains host-backed: it bootstraps a CPU renderer feedback loop

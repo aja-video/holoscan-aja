@@ -7,14 +7,12 @@
 
 #include <nanobind/nanobind.h>
 
+#include <aja_source/aja_source.hpp>
 #include <holoscan/authoring/register_operator.hpp>
 #include <holoscan/core/errors.hpp>
 
-#include <aja_source/aja_source.hpp>
-
 // Register each operator once under its preserved public "holoscan.aja." name.
-HOLOSCAN_REGISTER_OPERATOR(holoscan::aja::AJASourceOp,
-                           "holoscan.aja.AJASourceOp");
+HOLOSCAN_REGISTER_OPERATOR(holoscan::aja::AJASourceOp, "holoscan.aja.AJASourceOp");
 
 NB_MODULE(_aja, module) {
   auto registered = holoscan::authoring::authoring_registry().registration_status();

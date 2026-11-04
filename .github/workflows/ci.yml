@@ -28,7 +28,9 @@ jobs:
           pip install 'holoscan-cli[create]' -c requirements-cli.txt
           python .github/workflows/scripts/validate_metadata.py
       - name: Install clang-format
-        run: sudo apt-get update && sudo apt-get install -y clang-format
+        # Pin the formatter. ubuntu-latest's apt clang-format changes with the
+        # runner image, and different versions disagree on Google style.
+        run: pip install 'clang-format==18.1.8'
       - name: C++ format check
         run: |
           find operators applications tests python \

@@ -1,11 +1,10 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-#include <chrono>
-#include <cstdint>
-
 #include <gtest/gtest.h>
 
+#include <chrono>
+#include <cstdint>
 #include <holoscan/core/compile.hpp>
 #include <holoscan/core/execution_context.hpp>
 #include <holoscan/core/graph.hpp>
@@ -54,13 +53,12 @@ TEST(AJAVideoCaptureFrameLimit, CompletesExactlyOnConfiguredCount) {
 TEST(AJAVideoCaptureFrameLimit, RequestsImmediateCompletionAfterExactInputCount) {
   holoscan::Graph graph{"frame-limit-test"};
   const auto source = graph.op<IntegerSourceOp>("source");
-  const auto limiter =
-      graph.op<holoscan::aja::app::FrameLimitOp<std::uint32_t>>("frame_limit", 3U);
+  const auto limiter = graph.op<holoscan::aja::app::FrameLimitOp<std::uint32_t>>("frame_limit", 3U);
   graph.add_flow(source->frame, limiter->frame,
                  holoscan::ConnectionOptions{.queue_depth = 1U,
-                                            .topic_name = {},
-                                            .memory_conversion = {},
-                                            .max_inflight_samples = {}});
+                                             .topic_name = {},
+                                             .memory_conversion = {},
+                                             .max_inflight_samples = {}});
   graph.set_default_clock(graph.add_clock<holoscan::RealtimeClock>("clock"));
 
   const auto plan = holoscan::compile(graph);

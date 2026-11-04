@@ -3,13 +3,13 @@
 
 #pragma once
 
+#include <ajantv2/includes/ntv2enums.h>
+
 #include <array>
 #include <cstdint>
 #include <optional>
 #include <string_view>
 #include <utility>
-
-#include <ajantv2/includes/ntv2enums.h>
 
 namespace holoscan::aja {
 
@@ -24,8 +24,7 @@ enum class AJAChannel : std::uint8_t {
   kChannel8,
 };
 
-[[nodiscard]] inline std::optional<AJAChannel> parse_aja_channel(
-    std::string_view value) noexcept {
+[[nodiscard]] inline std::optional<AJAChannel> parse_aja_channel(std::string_view value) noexcept {
   static constexpr std::array<std::pair<std::string_view, AJAChannel>, 8> kChannels{{
       {"NTV2_CHANNEL1", AJAChannel::kChannel1},
       {"NTV2_CHANNEL2", AJAChannel::kChannel2},

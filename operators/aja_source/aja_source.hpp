@@ -3,8 +3,6 @@
 
 #pragma once
 
-#include <memory>
-
 #include <holoscan/core/errors.hpp>
 #include <holoscan/core/execution_context.hpp>
 #include <holoscan/core/expected.hpp>
@@ -13,6 +11,7 @@
 #include <holoscan/core/port.hpp>
 #include <holoscan/core/temporal_contract.hpp>
 #include <holoscan/sensor_io/sensor_schema_package.hpp>
+#include <memory>
 
 #include "aja_source/aja_backend.hpp"
 #include "aja_source/aja_configuration.hpp"

@@ -107,8 +107,9 @@ def check_copyright(f, update_current_year, ignore_year_mismatch=False):
     Checks for copyright headers and their years
     """
     errs = []
-    # datetime.UTC requires Python 3.11+; timezone.utc works on older interpreters too.
-    this_year = datetime.datetime.now(datetime.timezone.utc).year
+    # datetime.UTC is Python 3.11+. Keep timezone.utc so this hook still runs on
+    # older system Pythons; ruff's UP017 prefers the alias on 3.11+.
+    this_year = datetime.datetime.now(datetime.timezone.utc).year  # noqa: UP017
     line_num = 0
     cr_found = False
     year_matched = False

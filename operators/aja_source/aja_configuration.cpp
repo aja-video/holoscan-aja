@@ -1,5 +1,5 @@
-// SPDX-FileCopyrightText: Copyright (c) 2022-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2022-2026 NVIDIA CORPORATION & AFFILIATES. All rights
+// reserved. SPDX-License-Identifier: Apache-2.0
 
 #include "aja_source/aja_configuration.hpp"
 
@@ -76,12 +76,10 @@ holoscan::expected<void, holoscan::Error> validate_config(const AJASourceConfig&
     return holoscan::make_unexpected(invalid("AJA device specifier must not be empty"));
   }
   if (config.width == 0 || config.height == 0 || config.framerate == 0) {
-    return holoscan::make_unexpected(
-        invalid("AJA width, height, and framerate must be nonzero"));
+    return holoscan::make_unexpected(invalid("AJA width, height, and framerate must be nonzero"));
   }
   if (config.enable_overlay && config.channel == config.overlay_channel) {
-    return holoscan::make_unexpected(
-        invalid("AJA capture and overlay channels must be different"));
+    return holoscan::make_unexpected(invalid("AJA capture and overlay channels must be different"));
   }
   auto format = determine_video_format(config);
   if (!format) {
@@ -92,14 +90,13 @@ holoscan::expected<void, holoscan::Error> validate_config(const AJASourceConfig&
 
 holoscan::expected<NTV2VideoFormat, holoscan::Error> determine_video_format(
     const AJASourceConfig& config) {
-  const NTV2VideoFormat format =
-      config.interlaced ? find_format(kInterlacedFormats, config)
-                        : find_format(kProgressiveFormats, config);
+  const NTV2VideoFormat format = config.interlaced ? find_format(kInterlacedFormats, config)
+                                                   : find_format(kProgressiveFormats, config);
   if (format == NTV2_FORMAT_UNKNOWN) {
-    return holoscan::make_unexpected(invalid(
-        "unsupported AJA video format: " + std::to_string(config.width) + "x" +
-        std::to_string(config.height) + "@" + std::to_string(config.framerate) +
-        (config.interlaced ? "i" : "p")));
+    return holoscan::make_unexpected(
+        invalid("unsupported AJA video format: " + std::to_string(config.width) + "x" +
+                std::to_string(config.height) + "@" + std::to_string(config.framerate) +
+                (config.interlaced ? "i" : "p")));
   }
   return format;
 }

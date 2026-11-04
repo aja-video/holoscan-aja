@@ -1,15 +1,14 @@
-// SPDX-FileCopyrightText: Copyright (c) 2022-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2022-2026 NVIDIA CORPORATION & AFFILIATES. All rights
+// reserved. SPDX-License-Identifier: Apache-2.0
 
 #pragma once
 
 #include <cstddef>
-#include <memory>
-
 #include <holoscan/core/errors.hpp>
 #include <holoscan/core/expected.hpp>
 #include <holoscan/core/memory_kind.hpp>
 #include <holoscan/sensor_io/sensor_schema_package.hpp>
+#include <memory>
 
 #include "aja_source/aja_configuration.hpp"
 

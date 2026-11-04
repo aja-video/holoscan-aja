@@ -1,12 +1,7 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-#include <iostream>
-#include <ostream>
-#include <string_view>
-#include <utility>
-#include <vector>
-
+#include <aja_source/aja_source.hpp>
 #include <holoscan/core/compile.hpp>
 #include <holoscan/core/connection_options.hpp>
 #include <holoscan/core/execution_plan.hpp>
@@ -14,8 +9,11 @@
 #include <holoscan/core/run.hpp>
 #include <holoscan/time/realtime_clock.hpp>
 #include <holoscan/visualization/holoviz_op.hpp>
-
-#include <aja_source/aja_source.hpp>
+#include <iostream>
+#include <ostream>
+#include <string_view>
+#include <utility>
+#include <vector>
 
 #include "aja_video_capture_arguments.hpp"
 #include "aja_video_capture_frame_limit.hpp"
@@ -57,21 +55,20 @@ int main(int argc, char** argv) {
   source.set_params(arguments->source);
 
   holoscan::visualization::LayerStack layers;
-  layers.add_image_layer(
-      "video",
-      holoscan::visualization::ImageLayerDesc{
-          .format = holoscan::visualization::ImageFormat::kR8G8B8A8Unorm,
-          .max_width = arguments->source.width,
-          .max_height = arguments->source.height,
-          .yuv_model = {},
-          .yuv_range = {},
-          .view = {}});
+  layers.add_image_layer("video",
+                         holoscan::visualization::ImageLayerDesc{
+                             .format = holoscan::visualization::ImageFormat::kR8G8B8A8Unorm,
+                             .max_width = arguments->source.width,
+                             .max_height = arguments->source.height,
+                             .yuv_model = {},
+                             .yuv_range = {},
+                             .view = {}});
   const auto visualizer = graph.op<holoscan::visualization::HolovizOp>(
       "holoviz", std::move(layers),
       holoscan::visualization::WindowSinkDesc{.title = "AJA Video Capture",
-                                             .width = arguments->window_width,
-                                             .height = arguments->window_height,
-                                             .display_name = {}});
+                                              .width = arguments->window_width,
+                                              .height = arguments->window_height,
+                                              .display_name = {}});
   const holoscan::ConnectionOptions latest{.queue_policy = holoscan::QueuePolicy::kDropOldest,
                                            .queue_depth = 1U,
                                            .topic_name = {},
@@ -80,25 +77,23 @@ int main(int argc, char** argv) {
   graph.add_flow(source->video_buffer_output, visualizer->image_layer_input(0), latest);
 
   if (arguments->frames != 0U) {
-    const auto frame_limit =
-        graph.op<holoscan::aja::app::FrameLimitOp<holoscan::schema::ImageT>>(
-            "frame_limit", arguments->frames);
+    const auto frame_limit = graph.op<holoscan::aja::app::FrameLimitOp<holoscan::schema::ImageT>>(
+        "frame_limit", arguments->frames);
     graph.add_flow(source->video_buffer_output, frame_limit->frame,
                    holoscan::ConnectionOptions{.queue_depth = 1U,
-                                              .topic_name = {},
-                                              .memory_conversion = {},
-                                              .max_inflight_samples = {}});
+                                               .topic_name = {},
+                                               .memory_conversion = {},
+                                               .max_inflight_samples = {}});
   }
 
   graph.set_default_clock(graph.add_clock<holoscan::RealtimeClock>("clock"));
 
   holoscan::CompileOptions options;
   if (arguments->source.rdma) {
-    options.deployment.bind_tensor_output_device(
-        holoscan::TensorOutputDevicePlacement{.operator_path = "aja",
-                                              .output_port = "video_buffer_output",
-                                              .device =
-                                                  holoscan::DeviceId{arguments->cuda_device}});
+    options.deployment.bind_tensor_output_device(holoscan::TensorOutputDevicePlacement{
+        .operator_path = "aja",
+        .output_port = "video_buffer_output",
+        .device = holoscan::DeviceId{arguments->cuda_device}});
   }
 
   const holoscan::ExecutionPlan plan = holoscan::compile(graph, std::move(options));

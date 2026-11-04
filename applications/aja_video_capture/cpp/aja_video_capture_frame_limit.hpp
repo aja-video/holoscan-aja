@@ -4,12 +4,11 @@
 #pragma once
 
 #include <cstdint>
-#include <utility>
-
 #include <holoscan/core/execution_context.hpp>
 #include <holoscan/core/operator.hpp>
 #include <holoscan/core/operator_spec.hpp>
 #include <holoscan/core/temporal_contract.hpp>
+#include <utility>
 
 namespace holoscan::aja::app {
 

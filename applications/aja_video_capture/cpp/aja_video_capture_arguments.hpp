@@ -3,19 +3,17 @@
 
 #pragma once
 
+#include <aja_source/aja_configuration.hpp>
 #include <charconv>
 #include <cstddef>
 #include <cstdint>
+#include <holoscan/core/expected.hpp>
 #include <limits>
 #include <optional>
 #include <span>
 #include <string>
 #include <string_view>
 #include <utility>
-
-#include <holoscan/core/expected.hpp>
-
-#include <aja_source/aja_configuration.hpp>
 
 namespace holoscan::aja::app {
 
