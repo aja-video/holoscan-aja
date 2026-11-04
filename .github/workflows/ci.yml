@@ -68,6 +68,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Install build dependencies
+        # libajantv2's Linux PnP code includes libudev.h. The SDK image does not
+        # ship that header; the development Dockerfile installs it.
+        run: apt-get update && apt-get install --no-install-recommends -y libudev-dev
+
       - name: Configure
         run: |
           cmake -S . -B build \
