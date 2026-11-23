@@ -1,0 +1,25 @@
+{
+    "$schema": "urn:holoscan:operator:v1",
+    "operator": {
+        "name": "AjaSource",
+        "authors": [
+            {
+                "name": "Holoscan Team",
+                "affiliation": "NVIDIA"
+            }
+        ],
+        "language": ["C++", "Python"],
+        "version": "1.0",
+        "changelog": {
+            "1.0": "TODO: describe what this operator does"
+        },
+        "holoscan_sdk": {
+            "minimum_required_version": "5.0.0",
+            "tested_versions": ["5.0.0"]
+        },
+        "platforms": ["x86_64", "aarch64"],
+        "tags": ["Development"],
+        "ranking": 3,
+        "requirements": {}
+    }
+}
